@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRAKTAL | Obrada podataka & Cybersecurity</title>
+    <style>
+        /* Osnovni stilovi i reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #000000; /* Potpuno crna osnova */
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* POZADINA S TVOJIM LOGOTIPOM MANDALE */
+        .hero-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* 1. Sloj: Jaki crni gradijent za čitljivost teksta 
+               2. Sloj: Tvoja slika logo.png */
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), 
+                url('logo.png'); 
+            
+            background-size: cover; /* Širi sliku da pokrije cijeli ekran */
+            background-position: center; /* Centrira mandalu */
+            background-repeat: no-repeat;
+            background-attachment: fixed; /* Fiksna pozadina dok se skrola (parallax) */
+            z-index: -1; /* Postavlja iza sadržaja */
+            
+            /* Dodatni filter za suptilniji izgled mandale u pozadini */
+            filter: brightness(0.7) contrast(1.1); 
+        }
+
+        /* Navigacija */
+        nav {
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.5); /* Tamnija prozirna pozadina */
+            backdrop-filter: blur(10px); /* Efekt zamućenja stakla */
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Mali logo u navigaciji ostavljamo radi prepoznatljivosti */
+        .logo-img {
+            height: 40px; 
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: #D4AF37; /* Zlatna boja */
+        }
+
+        /* Glavni sadržaj */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 10rem 2rem 4rem; /* Povećan gornji padding */
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 80px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        /* Uklonili smo veliki logo iz hero sekcije jer je sada u pozadini */
+
+        h1 {
+            font-size: 4.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #ffffff, #D4AF37, #fcf6ba, #bf953f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.3); /* Suptilni sjaj */
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        /* Usluge - Grid */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.02); /* Vrlo suptilna pozadina kartice */
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 3rem;
+            border-radius: 12px;
+            transition: 0.4s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: rgba(212, 175, 55, 0.04);
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .card h3 {
+            margin-bottom: 1.2rem;
+            color: #D4AF37; 
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #ccc;
+            font-size: 0.95rem;
+        }
+
+        /* Kontakt sekcija */
+        .contact {
+            text-align: center;
+            margin-top: 8rem;
+            padding: 5rem;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact h2 {
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #bf953f, #D4AF37, #fcf6ba);
+            color: #000;
+            padding: 1.2rem 3rem;
+            text-decoration: none;
+            border-radius: 4px; /* Oštriji rubovi za IT izgled */
+            font-weight: 700;
+            margin-top: 2.5rem;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            border: none;
+        }
+
+        .btn:hover {
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+            transform: scale(1.03);
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem;
+            font-size: 0.8rem;
+            color: #666;
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero-bg"></div>
+
+    <nav>
+        <div class="logo-container">
+            <img src="logo.png" alt="Fraktal Mandala Logo" class="logo-img">
+            <div class="logo-text">FRAKTAL</div>
+        </div>
+        <div style="font-size: 0.8rem; letter-spacing: 2px; color: #D4AF37; font-weight: 600;">DATA | IT | CYBER</div>
+    </nav>
+
+    <div class="container">
+        <section class="hero-section">
+            <h1>FRAKTAL</h1>
+            <p class="tagline">Napredna obrada podataka • IT inženjering • Cybersecurity</p>
+        </section>
+
+        <div class="services">
+            <div class="card">
+                <h3>Obrada podataka</h3>
+                <p>Precizna analiza, strukturiranje i vizualizacija kompleksnih podataka za inteligentno poslovno odlučivanje.</p>
+            </div>
+            <div class="card">
+                <h3>IT Inženjering</h3>
+                <p>Projektiranje robusnih sistemskih rješenja, optimizacija infrastrukture i automatizacija procesa.</p>
+            </div>
+            <div class="card">
+                <h3>Cybersecurity</h3>
+                <p>Implementacija najviših sigurnosnih standarda, penetracijski testovi i aktivna zaštita digitalne imovine.</p>
+            </div>
+        </div>
+
+        <section class="contact">
+            <h2 style="color: #D4AF37; margin-bottom: 1rem;">SIGURNOST. PRECIZNOST. INOVACIJA.</h2>
+            <p style="color: #eee; font-weight: 300;">Vaš pouzdani partner u eri digitalne transformacije.</p>
+            <a href="mailto:info@fraktal.hr" class="btn">Zatražite konzultacije</a>
+        </section>
+    </div>
+
+    <footer>
+        &copy; 2026 FRAKTAL. Sva prava pridržana. Obrt za IT usluge.
+    </footer>
+
+</body>
+</html>
